@@ -1,5 +1,6 @@
 import os
 import unittest
+from unittest.mock import patch
 
 import gi
 gi.require_version("Gtk", "3.0")
@@ -13,6 +14,7 @@ from blivetgui.i18n import _
 
 
 @unittest.skipUnless("DISPLAY" in os.environ.keys(), "requires X server")
+@patch("blivetgui.dialogs.widgets.supported_raids", new=dict)
 class RaidChooserTest(unittest.TestCase):
 
     def test_10_update(self):
