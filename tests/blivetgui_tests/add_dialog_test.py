@@ -7,21 +7,21 @@ from blivetgui.i18n import _
 import os
 
 from blivet.size import Size
-from blivet import formats
 from blivet.devicelibs import raid
+from blivet.formats.biosboot import BIOSBoot
+
+
+def mock_format(fs_type, *, mountable=False, labeling=False):
+    fmt = Mock(type=fs_type, mountable=mountable, labeling=Mock(return_value=labeling),
+               min_size=Size(0), max_size=Size(0), _min_size=Size(0), _max_size=Size(0))
+    fmt.name = fs_type
+    return fmt
 
 
 def supported_filesystems():
-    _fs_types = []
-
-    _supported_fs = ["ext2", "ext3", "ext4", "xfs", "swap", "lvmpv"]
-
-    for cls in formats.device_formats.values():
-        obj = cls()
-        if obj.type in _supported_fs:
-            _fs_types.append(obj)
-
-    return sorted(_fs_types, key=lambda fs: fs.type)
+    return [mock_format("ext4", mountable=True, labeling=True),
+            mock_format("lvmpv"),
+            mock_format("swap", labeling=True)]
 
 
 SUPPORTED_RAIDS = {"btrfs volume": set((raid.RAID0, raid.RAID1, raid.RAID10, raid.Single)),
@@ -227,6 +227,8 @@ class AdvancedOptionsTest(unittest.TestCase):
 
 @unittest.skipUnless("DISPLAY" in os.environ.keys(), "requires X server")
 @patch("blivetgui.dialogs.add_dialog.get_monitor_size", lambda window: (1024, 768))
+@patch("blivetgui.dialogs.add_dialog.supported_raids", new=SUPPORTED_RAIDS.copy)
+@patch("blivetgui.dialogs.widgets.supported_raids", new=SUPPORTED_RAIDS.copy)
 class AddDialogTest(unittest.TestCase):
 
     error_dialog = MagicMock()
@@ -384,9 +386,7 @@ class AddDialogTest(unittest.TestCase):
         self.assertFalse(add_dialog.md_type_combo.get_visible())
         self.assertTrue(add_dialog.size_area.get_sensitive())
 
-    @patch("blivetgui.dialogs.add_dialog.supported_raids", return_value=SUPPORTED_RAIDS)
-    @patch("blivetgui.dialogs.widgets.supported_raids", return_value=SUPPORTED_RAIDS)
-    def test_btrfsvolume_widgets(self, *args):  # pylint: disable=unused-argument,arguments-differ
+    def test_btrfsvolume_widgets(self):
         parent_device = self._get_parent_device()
         free_device = self._get_free_device(parent=parent_device)
 
@@ -582,8 +582,8 @@ class AddDialogTest(unittest.TestCase):
         free_device = self._get_free_device(parent=parent_device)
 
         _filesystems = self.supported_filesystems[:]
-        _filesystems.append(formats.biosboot.BIOSBoot())
-        _filesystems.append(formats.fs.BTRFS())
+        _filesystems.append(BIOSBoot())
+        _filesystems.append(mock_format("btrfs", mountable=True, labeling=True))
 
         add_dialog = AddDialog(self.parent_window, parent_device, free_device,
                                [("free", free_device)], _filesystems,
@@ -603,7 +603,7 @@ class AddDialogTest(unittest.TestCase):
         parent_device = self._get_parent_device(dtype="lvmvg", ftype=None)
         free_device = self._get_free_device(parent=parent_device, min_size=Size("4 MiB"))
         _filesystems = self.supported_filesystems[:]
-        _filesystems.append(formats.biosboot.BIOSBoot())
+        _filesystems.append(BIOSBoot())
 
         add_dialog = AddDialog(self.parent_window, parent_device, free_device,
                                [("free", free_device)], _filesystems,
@@ -778,10 +778,7 @@ class AddDialogTest(unittest.TestCase):
         add_dialog = AddDialog(self.parent_window, parent_device, free_device,
                                [("free", free_device)], self.supported_filesystems, [], True)
 
-        fstype = next((fs.type for fs in supported_filesystems()), None)
-        if fstype is None:
-            self.skipTest("No supported filesystems found.")
-
+        fstype = "ext4"
         label = "label"
         size = Size("1 GiB")
         mountpoint = "/home"
@@ -856,10 +853,7 @@ class AddDialogTest(unittest.TestCase):
                                [("free", free_device1), ("free", free_device2)],
                                self.supported_filesystems, [], True)
 
-        fstype = next((fs.type for fs in supported_filesystems()), None)
-        if fstype is None:
-            self.skipTest("No supported filesystems found.")
-
+        fstype = "ext4"
         raidtype = "raid0"
         size = Size("4 GiB")
         name = "name"
@@ -896,9 +890,7 @@ class AddDialogTest(unittest.TestCase):
         self.assertEqual(selection.size_selection.parents[1].selected_size, size)
         self.assertEqual(selection.raid_level, raidtype)
 
-    @patch("blivetgui.dialogs.add_dialog.supported_raids", return_value=SUPPORTED_RAIDS)
-    @patch("blivetgui.dialogs.widgets.supported_raids", return_value=SUPPORTED_RAIDS)
-    def test_btrfs_selection(self, *args):  # pylint: disable=unused-argument,arguments-differ
+    def test_btrfs_selection(self):
         parent_device = self._get_parent_device()
         free_device = self._get_free_device(parent=parent_device, size=Size("8 GiB"), is_free_region=False,
                                             is_empty_disk=True)

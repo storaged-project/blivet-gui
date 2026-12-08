@@ -68,10 +68,11 @@ class FreeSpaceDeviceTest(unittest.TestCase):
 class BlivetUtilsTest(unittest.TestCase):
 
     def test_resizable(self):
-        with patch("blivetgui.blivet_utils.BlivetUtils.blivet_reset", lambda _: True):
-            storage = BlivetUtils()
+        # Exercise resize decisions without initializing the storage backend.
+        storage = BlivetUtils.__new__(BlivetUtils)
+        storage._resizable_filesystems = ["ext4"]
         device = MagicMock(type="", size=Size("1 GiB"), protected=False, format_immutable=False, children=[])
-        device.format = MagicMock(exists=True, system_mountpoint=None)
+        device.format = MagicMock(exists=True, system_mountpoint=None, _resize=MagicMock(available=True))
         device.format.return_value = None
 
         # swap is not resizable
