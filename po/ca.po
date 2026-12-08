@@ -10,9 +10,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-08 20:12+0100\n"
-"PO-Revision-Date: 2026-11-16 17:18+0000\n"
-"Last-Translator: Weblate Translation Memory <noreply-mt-weblate-translation-"
-"memory@weblate.org>\n"
+"PO-Revision-Date: 2026-12-08 06:18+0000\n"
+"Last-Translator: naly zzwd <xeanhort007@gmail.com>\n"
 "Language-Team: Catalan <https://translate.fedoraproject.org/projects/blivet/"
 "blivet-gui/ca/>\n"
 "Language: ca\n"
@@ -20,7 +19,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #: ../blivetgui/blivetgui.py:302
 msgid "Failed to resize the device:"
@@ -1091,12 +1090,9 @@ msgstr ""
 "Per habilitar-ho, inicieu blivet-gui amb l'opció <tt>--auto-dev-updates</tt>."
 
 #: ../blivetgui/dialogs/other_dialogs.py:270
-#, fuzzy, python-format
-#| msgid "Please enter passphrase to unlock selected device."
+#, python-format
 msgid "Please enter passphrase to unlock %s."
-msgstr ""
-"Si us plau, introduïu la contrasenya per desbloquejar el dispositiu "
-"seleccionat."
+msgstr "Introduïu la contrasenya per desbloquejar %s."
 
 #: ../blivetgui/dialogs/size_chooser.py:215
 msgid ""
