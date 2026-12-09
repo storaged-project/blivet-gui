@@ -2,10 +2,6 @@
 
 blivet-gui is a graphical tool for storage configuration using the [blivet](https://github.com/storaged-project/blivet) library
 
-### CI status
-
-<img alt="CI status" src="https://fedorapeople.org/groups/storage_apis/statuses/blivet-gui-master.svg" width="100%" height="225ex" />
-
 ### License
 
 See [COPYING](COPYING)
