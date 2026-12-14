@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-08 20:12+0100\n"
-"PO-Revision-Date: 2026-02-25 02:58+0000\n"
+"PO-Revision-Date: 2026-12-14 10:49+0000\n"
 "Last-Translator: Arif Budiman <arifpedia@gmail.com>\n"
 "Language-Team: Indonesian <https://translate.fedoraproject.org/projects/"
 "blivet/blivet-gui/id/>\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.16\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: ../blivetgui/blivetgui.py:302
 msgid "Failed to resize the device:"
@@ -768,10 +768,9 @@ msgid " • <i>Metadata Version:</i> {metadata}\n"
 msgstr " • <i>Versi Metadata:</i> {metadata}\n"
 
 #: ../blivetgui/dialogs/device_info_dialog.py:161
-#, fuzzy, python-brace-format
-#| msgid " • <i>End:</i> {end}\n"
+#, python-brace-format
 msgid " • <i>Encrypted:</i> {encrypted}\n"
-msgstr " • <i>Akhir:</i> {end}\n"
+msgstr " • <i>Terenkripsi:</i> {encrypted}\n"
 
 #: ../blivetgui/dialogs/device_info_dialog.py:161
 #: ../blivetgui/dialogs/device_info_dialog.py:162
@@ -786,28 +785,24 @@ msgid "No"
 msgstr "Tidak"
 
 #: ../blivetgui/dialogs/device_info_dialog.py:162
-#, fuzzy, python-brace-format
-#| msgid " • <i>Origin:</i> {origin}\n"
+#, python-brace-format
 msgid " • <i>Overprovisioning:</i> {overprovisioning}\n"
-msgstr " • <i>Asal:</i> {origin}\n"
+msgstr " • <i>Overprovisioning:</i> {overprovisioning}\n"
 
 #: ../blivetgui/dialogs/device_info_dialog.py:164
-#, fuzzy, python-brace-format
-#| msgid " • <i>Complete:</i> {complete}\n"
+#, python-brace-format
 msgid " • <i>Filesystem Limit:</i> {limit}\n"
-msgstr " • <i>Lengkap:</i> {complete}\n"
+msgstr " • <i>Batas Filesystem:</i> {limit}\n"
 
 #: ../blivetgui/dialogs/device_info_dialog.py:169
-#, fuzzy, python-brace-format
-#| msgid " • <i>Path:</i> {path}\n"
+#, python-brace-format
 msgid " • <i>Pool:</i> {pool}\n"
-msgstr " • <i>Path:</i> {path}\n"
+msgstr " • <i>Pool:</i> {pool}\n"
 
 #: ../blivetgui/dialogs/device_info_dialog.py:170
-#, fuzzy, python-brace-format
-#| msgid " • <i>Size:</i> {size}\n"
+#, python-brace-format
 msgid " • <i>Used Size:</i> {used}\n"
-msgstr " • <i>Ukuran:</i> {size}\n"
+msgstr " • <i>Ukuran Terpakai:</i> {used}\n"
 
 #: ../blivetgui/dialogs/device_info_dialog.py:184
 #, python-brace-format
@@ -920,11 +915,8 @@ msgid "Selected name \"{0}\" is already in use."
 msgstr "Nama yang dipilih “{0}” sudah digunakan."
 
 #: ../blivetgui/dialogs/edit_dialog.py:600
-#, fuzzy
-#| msgctxt "ActionsToolbar|Add"
-#| msgid "Add new device"
 msgid "Add parent device"
-msgstr "Tambah peranti baru"
+msgstr "Tambah parent device"
 
 #: ../blivetgui/dialogs/edit_dialog.py:617
 msgid ""
@@ -939,16 +931,13 @@ msgid "Add?"
 msgstr "Tambah?"
 
 #: ../blivetgui/dialogs/edit_dialog.py:643
-#, fuzzy, python-brace-format
-#| msgid "Selected device is already named \"{0}\"."
+#, python-brace-format
 msgid "Select devices to be added to {name}:"
-msgstr "Perangkat yang dipilih sudah diberi nama “{0}”."
+msgstr "Pilih perangkat yang akan ditambahkan ke {name}:"
 
 #: ../blivetgui/dialogs/edit_dialog.py:700
-#, fuzzy
-#| msgid "Remove a parent"
 msgid "Remove parent device"
-msgstr "Hapus induk"
+msgstr "Hapus parent device"
 
 #: ../blivetgui/dialogs/edit_dialog.py:720
 msgid ""
@@ -970,7 +959,7 @@ msgstr "Hapus?"
 #: ../blivetgui/dialogs/edit_dialog.py:749
 #, python-brace-format
 msgid "Select a device to be removed from {name}:"
-msgstr ""
+msgstr "Pilih perangkat yang akan dihapus dari {name}:"
 
 #: ../blivetgui/dialogs/helpers.py:143
 #, python-brace-format
@@ -1096,10 +1085,9 @@ msgstr ""
 "updates</tt>."
 
 #: ../blivetgui/dialogs/other_dialogs.py:270
-#, fuzzy, python-format
-#| msgid "Please enter passphrase to unlock selected device."
+#, python-format
 msgid "Please enter passphrase to unlock %s."
-msgstr "Masukkan frasa sandi untuk membuka kunci peranti yang dipilih."
+msgstr "Masukkan passphrase untuk membuka kunci %s."
 
 #: ../blivetgui/dialogs/size_chooser.py:215
 msgid ""
@@ -1271,16 +1259,12 @@ msgid "Format"
 msgstr "Format"
 
 #: ../data/ui/blivet-gui.ui:80 ../data/ui/blivet-gui.ui:176
-#, fuzzy
-#| msgid "Add a parent"
 msgid "Add parent"
-msgstr "Tambah induk"
+msgstr "Tambah parent"
 
 #: ../data/ui/blivet-gui.ui:88 ../data/ui/blivet-gui.ui:184
-#, fuzzy
-#| msgid "Remove a parent"
 msgid "Remove parent"
-msgstr "Hapus induk"
+msgstr "Hapus parent"
 
 #: ../data/ui/blivet-gui.ui:96 ../data/ui/blivet-gui.ui:192
 #: ../data/ui/mountpoint_dialog.ui:7
